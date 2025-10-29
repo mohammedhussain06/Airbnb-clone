@@ -16,13 +16,13 @@ body {
 
 /* Navbar */
 .navbar {
-    height: 3.5rem;
+    height: 6rem;
     background-color: white;
 }
 
 .fa-compass {
     color: #fe424d;
-    font-size: 1.5rem;
+    font-size: 3rem;
 }
 
 .nav-link {
@@ -72,7 +72,7 @@ footer {
 }
 
 /* Cards */
-.card {
+.listing-card {
     border: none !important;
     margin: 1rem;
 }
