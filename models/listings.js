@@ -9,19 +9,8 @@ const listingSchema = new Schema({
   },
   description: String,
   image: {
-    filename: {
-      type: String,
-      default: "listingimage",
-    },
-    url: {
-      type: String,
-      default:
-        "https://plus.unsplash.com/premium_photo-1681255760827-20010777a725?q=80&w=1032&auto=format&fit=crop",
-      set: (v) =>
-        v === ""
-          ? "https://plus.unsplash.com/premium_photo-1681255760827-20010777a725?q=80&w=1032&auto=format&fit=crop"
-          : v,
-    },
+    url: String,
+    filename: String,
   },
   price: Number,
   location: String,
@@ -32,6 +21,21 @@ const listingSchema = new Schema({
       ref: "Review",
     },
   ],
+  owner: {
+    type: Schema.Types.ObjectId,
+    ref: "User",
+  },
+  geometry: {
+    type: {
+      type: String,
+      enum: ["Point"],
+      required: true,
+    },
+    coordinates: {
+      type: [Number],
+      required: true,
+    },
+  },
 });
 
 listingSchema.post("findOneAndDelete", async (listing) => {
